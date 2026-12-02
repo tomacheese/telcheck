@@ -11,7 +11,7 @@ describe('静的ファイルの配信', () => {
     const router = new ViewRouter(
       app,
       {} as Configuration,
-      {} as WebPush,
+      {} as unknown as WebPush,
       'test-version'
     )
     await router.init()
