@@ -1,7 +1,6 @@
-import { Logger } from '@book000/node-utils'
+import { Logger, writeJsonAtomicSync } from '@book000/node-utils'
 import { createHash } from 'node:crypto'
 import fs from 'node:fs'
-import path from 'node:path'
 import { IDestination } from './config'
 
 /** 永続化する 1 つの通話の配送状態 */
@@ -183,37 +182,24 @@ export class FileDeliveryStore implements DeliveryStore {
   /**
    * 配送状態を保存する
    *
-   * 書き込み中のクラッシュによる破損を避けるため、同一ディレクトリの一時ファイルに
-   * 書き込んでから rename で置き換える。
-   * ファイル単体を bind mount している場合などで rename できないときは、
-   * 直接書き込む。
+   * 書き込み中のクラッシュによる破損を避けるため、一時ファイル経由で置き換える。
+   * ファイル単体を bind mount している場合などで置き換えに失敗したときは、直接書き込む。
    *
    * @param deliveries 保存する配送状態
    */
   public save(deliveries: PersistedDeliveries): void {
-    const json = JSON.stringify(deliveries)
-    const temporaryPath = path.join(
-      path.dirname(this.filePath),
-      `.${path.basename(this.filePath)}.tmp`
-    )
     try {
-      fs.writeFileSync(temporaryPath, json, { mode: FILE_MODE })
-      // mode は新規作成時にしか効かないため、既存のファイルの権限も揃える
-      fs.chmodSync(temporaryPath, FILE_MODE)
-      fs.renameSync(temporaryPath, this.filePath)
+      writeJsonAtomicSync(this.filePath, deliveries, { mode: FILE_MODE })
     } catch (error) {
-      try {
-        fs.rmSync(temporaryPath, { force: true })
-      } catch {
-        // 一時ファイルの後始末に失敗しても、直接書き込みを続行する
-      }
       if (!this.warnedFallback) {
         this.warnedFallback = true
         Logger.configure('FileDeliveryStore.save').warn(
           `Failed to replace delivery state atomically, writing directly: ${describeError(error)}`
         )
       }
-      fs.writeFileSync(this.filePath, json, { mode: FILE_MODE })
+      fs.writeFileSync(this.filePath, JSON.stringify(deliveries), {
+        mode: FILE_MODE,
+      })
       fs.chmodSync(this.filePath, FILE_MODE)
     }
   }

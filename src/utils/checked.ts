@@ -1,5 +1,5 @@
+import { writeFileAtomicSync } from '@book000/node-utils'
 import fs from 'node:fs'
-import { atomicWriteFile } from './atomic-write'
 import { PATH } from './config'
 import { hash } from './delivery-store'
 
@@ -66,6 +66,6 @@ export class Checked {
 
   private static save(checked: IChecked): void {
     const json = JSON.stringify(checked)
-    atomicWriteFile(PATH.CHECKED_FILE, json)
+    writeFileAtomicSync(PATH.CHECKED_FILE, json, { mode: 0o600 })
   }
 }
