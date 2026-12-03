@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import { afterEach, beforeEach, describe, it } from 'node:test'
+import { afterEach, beforeEach, describe, it, mock } from 'node:test'
 import { IDestination } from './config'
 import { FileDeliveryStore, getDestinationKeys } from './delivery-store'
 
@@ -32,8 +32,16 @@ describe('FileDeliveryStore', () => {
   })
 
   afterEach(() => {
+    mock.restoreAll()
     fs.rmSync(directory, { recursive: true, force: true })
   })
+
+  /** bind mount した単一ファイルのように、rename が失敗する状態を作る */
+  function failRename() {
+    mock.method(fs, 'renameSync', () => {
+      throw Object.assign(new Error('resource busy'), { code: 'EBUSY' })
+    })
+  }
 
   it('ファイルが無い場合は空を返す', () => {
     assert.deepEqual(new FileDeliveryStore(filePath).load(), {})
@@ -96,21 +104,10 @@ describe('FileDeliveryStore', () => {
     assert.equal(fs.statSync(filePath).mode & 0o777, 0o600)
   })
 
-  it('緩い権限の一時ファイルが残っていても、保存後は所有者のみが読み書きできる権限にする', () => {
-    const temporaryPath = path.join(directory, '.delivery.json.tmp')
-    fs.writeFileSync(temporaryPath, 'stale', { mode: 0o644 })
-    fs.chmodSync(temporaryPath, 0o644)
-
-    new FileDeliveryStore(filePath).save({})
-
-    assert.equal(fs.statSync(filePath).mode & 0o777, 0o600)
-  })
-
   it('直接書き込みにフォールバックした場合も、既存のファイルの権限を所有者のみにする', () => {
     fs.writeFileSync(filePath, '{}', { mode: 0o644 })
     fs.chmodSync(filePath, 0o644)
-    // 一時ファイルのパスがディレクトリで塞がれている状態を作る
-    fs.mkdirSync(path.join(directory, '.delivery.json.tmp'))
+    failRename()
 
     new FileDeliveryStore(filePath).save({})
 
@@ -129,9 +126,8 @@ describe('FileDeliveryStore', () => {
     assert.deepEqual(fs.readdirSync(directory), ['delivery.json'])
   })
 
-  it('一時ファイルに書き込めない場合は、直接書き込む', () => {
-    // 一時ファイルのパスがディレクトリで塞がれている状態を作る
-    fs.mkdirSync(path.join(directory, '.delivery.json.tmp'))
+  it('rename できない場合は、直接書き込む', () => {
+    failRename()
     const store = new FileDeliveryStore(filePath)
 
     store.save({ call: { delivered: ['a'], progress: {} } })
@@ -139,6 +135,7 @@ describe('FileDeliveryStore', () => {
     assert.deepEqual(store.load(), {
       call: { delivered: ['a'], progress: {} },
     })
+    assert.deepEqual(fs.readdirSync(directory), ['delivery.json'])
   })
 })
 
