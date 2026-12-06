@@ -29,7 +29,7 @@
     "fix": "run-s fix:prettier fix:eslint"
   },
   "devDependencies": {
-    "@book000/eslint-config": "1.17.18",
+    "@book000/eslint-config": "1.18.7",
     "@book000/node-utils": "1.27.5",
     "@fastify/basic-auth": "6.3.1",
     "@fastify/cors": "11.4.3",
