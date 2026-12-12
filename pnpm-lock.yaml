@@ -184,10 +184,7 @@ settings:
 importers:
 
   .:
-    devDependencies:
-      '@book000/eslint-config':
-        specifier: 1.17.18
-        version: 1.17.18(eslint@10.16.0)(typescript@6.0.3)
+    dependencies:
       '@book000/node-utils':
         specifier: 1.27.11
         version: 1.27.11
@@ -197,6 +194,19 @@ importers:
       '@fastify/cors':
         specifier: 11.4.3
         version: 11.4.3
+      cheerio:
+        specifier: 1.2.0
+        version: 1.2.0
+      fastify:
+        specifier: 5.12.8
+        version: 5.12.8
+      web-push:
+        specifier: 3.6.7
+        version: 3.6.7
+    devDependencies:
+      '@book000/eslint-config':
+        specifier: 1.17.18
+        version: 1.17.18(eslint@10.16.0)(typescript@6.0.3)
       '@types/cheerio':
         specifier: 1.0.0
         version: 1.0.0
@@ -206,15 +216,9 @@ importers:
       '@types/web-push':
         specifier: 3.6.4
         version: 3.6.4
-      cheerio:
-        specifier: 1.2.0
-        version: 1.2.0
       eslint:
         specifier: 10.16.0
         version: 10.16.0
-      fastify:
-        specifier: 5.12.8
-        version: 5.12.8
       npm-run-all2:
         specifier: 9.1.0
         version: 9.1.0
@@ -230,9 +234,6 @@ importers:
       typescript-json-schema:
         specifier: 0.68.0
         version: 0.68.0
-      web-push:
-        specifier: 3.6.7
-        version: 3.6.7
 
 packages:
 

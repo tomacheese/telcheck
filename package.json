@@ -17,34 +17,37 @@
   "scripts": {
     "generate-schema": "typescript-json-schema --required tsconfig.json Configuration -o schema/Configuration.json",
     "lint:prettier": "prettier --check src",
-    "lint:tsc": "tsc",
+    "lint:tsc": "tsc --noEmit",
     "fix:eslint": "eslint . -c eslint.config.mjs --fix",
     "fix:prettier": "prettier --write src",
     "preinstall": "npx only-allow pnpm",
-    "start": "tsx ./src/main.ts",
+    "start": "node dist/main.js",
     "test": "node --import tsx --test \"src/**/*.test.ts\"",
     "dev": "tsx watch ./src/main.ts",
     "lint": "run-p lint:prettier lint:eslint lint:tsc",
     "lint:eslint": "eslint . -c eslint.config.mjs",
-    "fix": "run-s fix:prettier fix:eslint"
+    "fix": "run-s fix:prettier fix:eslint",
+    "build": "tsc -p tsconfig.build.json"
   },
-  "devDependencies": {
-    "@book000/eslint-config": "1.17.18",
+  "dependencies": {
     "@book000/node-utils": "1.27.11",
     "@fastify/basic-auth": "6.3.1",
     "@fastify/cors": "11.4.3",
+    "cheerio": "1.2.0",
+    "fastify": "5.12.8",
+    "web-push": "3.6.7"
+  },
+  "devDependencies": {
+    "@book000/eslint-config": "1.17.18",
     "@types/cheerio": "1.0.0",
     "@types/node": "24.19.4",
     "@types/web-push": "3.6.4",
-    "cheerio": "1.2.0",
     "eslint": "10.16.0",
-    "fastify": "5.12.8",
     "npm-run-all2": "9.1.0",
     "prettier": "3.10.2",
     "tsx": "4.23.15",
     "typescript": "6.0.3",
-    "typescript-json-schema": "0.68.0",
-    "web-push": "3.6.7"
+    "typescript-json-schema": "0.68.0"
   },
   "packageManager": "pnpm@12.28.0+sha512.1dbe73bc3b975a92803cb58b5e65e761ac22e60990e6bc5b5d89b73df616eec74aaee5f83290ddd628fec2988fe869fbfb88117f68a2c86c5d125bdab7321369"
 }

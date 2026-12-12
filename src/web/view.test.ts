@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 import Fastify from 'fastify'
-import { Configuration } from '@/utils/config'
-import { WebPush } from '@/utils/web-push'
+import { Configuration } from '../utils/config'
+import { WebPush } from '../utils/web-push'
 import { ViewRouter } from './view'
 
 describe('静的ファイルの配信', () => {

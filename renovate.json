@@ -9,6 +9,14 @@
         "@types/node"
       ],
       "allowedVersions": "<25"
+    },
+    {
+      "description": "pnpm の版は package.json の packageManager、Dockerfile、devcontainer で一致させる必要があるため、同じ PR で更新する。",
+      "matchPackageNames": [
+        "pnpm",
+        "ghcr.io/pnpm/pnpm"
+      ],
+      "groupName": "pnpm"
     }
   ]
 }

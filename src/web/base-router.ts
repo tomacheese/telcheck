@@ -1,5 +1,5 @@
-import { Configuration } from '@/utils/config'
-import { WebPush } from '@/utils/web-push'
+import { Configuration } from '../utils/config'
+import { WebPush } from '../utils/web-push'
 import { FastifyInstance } from 'fastify'
 
 /**
