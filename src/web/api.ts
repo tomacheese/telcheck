@@ -1,7 +1,7 @@
 import { FastifyReply, FastifyRequest } from 'fastify'
 import { BaseRouter } from './base-router'
 import { WebPushError } from 'web-push'
-import { Subscription } from '@/utils/web-push'
+import { Subscription } from '../utils/web-push'
 
 export class ApiRouter extends BaseRouter {
   async init(): Promise<void> {

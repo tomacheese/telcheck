@@ -1,8 +1,8 @@
 {
   "compilerOptions": {
     "target": "es2020",
-    "module": "es2015",
-    "moduleResolution": "bundler",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
     "lib": ["ESNext", "esnext.AsyncIterable", "DOM"],
     "rootDir": "./src",
     "outDir": "./dist",
@@ -10,7 +10,6 @@
     "esModuleInterop": true,
     "allowJs": true,
     "checkJs": true,
-    "incremental": true,
     "sourceMap": true,
     "declaration": true,
     "declarationMap": true,
@@ -24,10 +23,7 @@
     "noFallthroughCasesInSwitch": true,
     "experimentalDecorators": true,
     "newLine": "LF",
-    "types": ["node"],
-    "paths": {
-      "@/*": ["./src/*"]
-    }
+    "types": ["node"]
   },
   "include": ["src/**/*"]
 }

@@ -32,7 +32,8 @@ pnpm 専用。
 ```bash
 pnpm install
 pnpm dev              # tsx watch で起動
-pnpm start            # tsx で起動
+pnpm build            # tsc でコンパイルして dist/ へ出力
+pnpm start            # ビルド済みの dist/main.js を node で実行 (事前に pnpm build が必要)
 pnpm lint             # prettier / eslint / tsc
 pnpm fix              # prettier / eslint の自動修正
 pnpm test             # node:test (src/**/*.test.ts)

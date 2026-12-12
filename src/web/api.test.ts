@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 import { describe, it, mock } from 'node:test'
 import { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify'
-import { Configuration } from '@/utils/config'
-import { Subscription, WebPush } from '@/utils/web-push'
+import { Configuration } from '../utils/config'
+import { Subscription, WebPush } from '../utils/web-push'
 import { ApiRouter } from './api'
 
 const subscription: Subscription = {
