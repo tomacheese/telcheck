@@ -6,6 +6,9 @@
     "lib": ["ESNext", "esnext.AsyncIterable", "DOM"],
     "rootDir": "./src",
     "outDir": "./dist",
+    "paths": {
+      "#/*": ["./src/*"]
+    },
     "removeComments": true,
     "esModuleInterop": true,
     "allowJs": true,

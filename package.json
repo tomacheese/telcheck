@@ -10,6 +10,9 @@
   "author": "Tomachi",
   "private": true,
   "main": "dist/main.js",
+  "imports": {
+    "#/*": "./dist/*.js"
+  },
   "repository": {
     "url": "git@github.com:tomacheese/telcheck.git",
     "type": "git"
