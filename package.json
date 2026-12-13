@@ -30,7 +30,7 @@
     "build": "tsc -p tsconfig.build.json"
   },
   "dependencies": {
-    "@book000/node-utils": "1.27.11",
+    "@book000/node-utils": "1.27.12",
     "@fastify/basic-auth": "6.3.1",
     "@fastify/cors": "11.4.3",
     "cheerio": "1.2.0",
