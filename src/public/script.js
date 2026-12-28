@@ -7,7 +7,7 @@ async function isWebPushSupported() {
   try {
     const sw = await navigator.serviceWorker.ready
     // 利用可能になったサービスワーカーがpushManagerプロパティがあればPush APIに対応しているとみなす
-    return !!('pushManager' in sw)
+    return 'pushManager' in sw
   } catch {
     return false
   }
