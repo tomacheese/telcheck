@@ -2,6 +2,19 @@
   "extends": [
     "github>book000/templates//renovate/base-public"
   ],
+  "customManagers": [
+    {
+      "description": "Dockerfile の pnpm イメージタグを npm の pnpm として更新する。ghcr.io はリリース日時を返さず、docker の更新が保留され続けるため。",
+      "customType": "regex",
+      "managerFilePatterns": ["/(^|/)Dockerfile$/"],
+      "matchStrings": [
+        "FROM ghcr\\.io/pnpm/pnpm:(?<currentValue>\\d+\\.\\d+\\.\\d+)-alpine"
+      ],
+      "depNameTemplate": "pnpm",
+      "datasourceTemplate": "npm",
+      "versioningTemplate": "semver"
+    }
+  ],
   "packageRules": [
     {
       "description": "ランタイムの Node 24 (Dockerfile の node:24-alpine, .node-version) に @types/node を合わせる。@types/node 26 は thread-stream の型定義が使う worker_threads.TransferListItem を削除しているため。ランタイムを Node 26 に上げる際にこのルールを解除する。",
@@ -11,11 +24,18 @@
       "allowedVersions": "<25"
     },
     {
-      "description": "pnpm の版は package.json の packageManager と devcontainer で一致させる必要があるため、同じ PR で更新する。",
+      "description": "pnpm の版は package.json の packageManager、Dockerfile、devcontainer で一致させる必要があるため、同じ PR で更新する。",
       "matchPackageNames": [
-        "pnpm"
+        "pnpm",
+        "ghcr.io/pnpm/pnpm"
       ],
       "groupName": "pnpm"
+    },
+    {
+      "description": "上の customManagers で更新するため、dockerfile マネージャー側は無効にする。",
+      "matchManagers": ["dockerfile"],
+      "matchPackageNames": ["ghcr.io/pnpm/pnpm"],
+      "enabled": false
     }
   ]
 }
