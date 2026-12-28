@@ -30,16 +30,11 @@ function extract(text: string, pattern: RegExp, label: string): string {
 }
 
 describe('pnpm の版の一致', () => {
-  it('Dockerfile と devcontainer が package.json の packageManager と同じ版を使う', () => {
+  it('devcontainer が package.json の packageManager と同じ版を使う', () => {
     const packageManager = extract(
       read('package.json'),
       /"packageManager":\s*"pnpm@(\d+\.\d+\.\d+)/,
       'package.json'
-    )
-    const dockerfile = extract(
-      read('Dockerfile'),
-      /ghcr\.io\/pnpm\/pnpm:(\d+\.\d+\.\d+)-alpine/,
-      'Dockerfile'
     )
     const devcontainer = extract(
       read('.devcontainer/devcontainer.json'),
@@ -47,7 +42,6 @@ describe('pnpm の版の一致', () => {
       '.devcontainer/devcontainer.json'
     )
 
-    assert.equal(dockerfile, packageManager)
     assert.equal(devcontainer, packageManager)
   })
 })

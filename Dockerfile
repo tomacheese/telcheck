@@ -1,16 +1,15 @@
-FROM ghcr.io/pnpm/pnpm:12.28.0-alpine AS pnpm
-
 FROM node:26-alpine AS base
 
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME/bin:$PATH"
 
-COPY --from=pnpm /opt/pnpm /opt/pnpm
-RUN ln -s /opt/pnpm/pnpm /usr/local/bin/pnpm
-
 WORKDIR /app
 
 COPY pnpm-lock.yaml package.json pnpm-workspace.yaml ./
+
+# pnpm の版は package.json の packageManager だけで管理する
+# hadolint ignore=DL3016
+RUN npm install -g "$(node -p "require('./package.json').packageManager.split('+')[0]")"
 
 FROM base AS prod-deps
 
